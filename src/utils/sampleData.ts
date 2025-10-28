@@ -1,0 +1,147 @@
+import { Deck, Word } from '../types';
+
+export const sampleDecks: Deck[] = [
+  {
+    id: 'deck-1',
+    name: '영어 단어장',
+    description: '일상에서 자주 사용하는 영어 단어들',
+    color: '#3b82f6',
+    icon: 'BookOpen',
+    words: [
+      {
+        id: 'word-1',
+        text: 'serendipity',
+        meaning: '우연한 발견, 뜻밖의 행운',
+        context: 'It was pure serendipity that I found this book.',
+        difficulty: 'hard',
+        status: 'mastered',
+        createdAt: new Date('2024-01-10'),
+        lastReviewed: new Date('2024-01-15'),
+        reviewCount: 5,
+        correctCount: 4,
+      },
+      {
+        id: 'word-2',
+        text: 'ubiquitous',
+        meaning: '어디에나 있는, 편재하는',
+        context: 'Smartphones are ubiquitous in modern society.',
+        difficulty: 'medium',
+        status: 'learning',
+        createdAt: new Date('2024-01-12'),
+        lastReviewed: new Date('2024-01-14'),
+        reviewCount: 3,
+        correctCount: 2,
+      },
+      {
+        id: 'word-3',
+        text: 'ephemeral',
+        meaning: '일시적인, 덧없는',
+        context: 'The beauty of cherry blossoms is ephemeral.',
+        difficulty: 'hard',
+        status: 'difficult',
+        createdAt: new Date('2024-01-13'),
+        lastReviewed: new Date('2024-01-15'),
+        reviewCount: 4,
+        correctCount: 1,
+      },
+      {
+        id: 'word-4',
+        text: 'resilient',
+        meaning: '탄력 있는, 회복력이 있는',
+        context: 'Children are remarkably resilient.',
+        difficulty: 'medium',
+        status: 'new',
+        createdAt: new Date('2024-01-15'),
+        reviewCount: 0,
+        correctCount: 0,
+      },
+    ],
+    createdAt: new Date('2024-01-10'),
+    lastStudied: new Date('2024-01-15'),
+  },
+  {
+    id: 'deck-2',
+    name: '수학 용어',
+    description: '수학 공부를 위한 전문 용어들',
+    color: '#10b981',
+    icon: 'Calculator',
+    words: [
+      {
+        id: 'word-5',
+        text: 'derivative',
+        meaning: '도함수, 미분계수',
+        context: 'The derivative of x² is 2x.',
+        difficulty: 'hard',
+        status: 'learning',
+        createdAt: new Date('2024-01-11'),
+        lastReviewed: new Date('2024-01-14'),
+        reviewCount: 2,
+        correctCount: 1,
+      },
+      {
+        id: 'word-6',
+        text: 'integral',
+        meaning: '적분',
+        context: 'We need to solve this integral.',
+        difficulty: 'hard',
+        status: 'difficult',
+        createdAt: new Date('2024-01-12'),
+        lastReviewed: new Date('2024-01-15'),
+        reviewCount: 3,
+        correctCount: 0,
+      },
+    ],
+    createdAt: new Date('2024-01-11'),
+    lastStudied: new Date('2024-01-15'),
+  },
+  {
+    id: 'deck-3',
+    name: '과학 용어',
+    description: '물리, 화학, 생물학 용어 모음',
+    color: '#8b5cf6',
+    icon: 'Atom',
+    words: [
+      {
+        id: 'word-7',
+        text: 'photosynthesis',
+        meaning: '광합성',
+        context: 'Plants use photosynthesis to make food.',
+        difficulty: 'medium',
+        status: 'mastered',
+        createdAt: new Date('2024-01-09'),
+        lastReviewed: new Date('2024-01-13'),
+        reviewCount: 6,
+        correctCount: 5,
+      },
+      {
+        id: 'word-8',
+        text: 'mitochondria',
+        meaning: '미토콘드리아',
+        context: 'Mitochondria are the powerhouse of the cell.',
+        difficulty: 'hard',
+        status: 'learning',
+        createdAt: new Date('2024-01-14'),
+        lastReviewed: new Date('2024-01-15'),
+        reviewCount: 2,
+        correctCount: 1,
+      },
+    ],
+    createdAt: new Date('2024-01-09'),
+    lastStudied: new Date('2024-01-15'),
+  },
+];
+
+export const initializeSampleData = () => {
+  const existingData = localStorage.getItem('highlight-vocabulary-app');
+  if (!existingData) {
+    const sampleAppState = {
+      decks: sampleDecks,
+      settings: {
+        dailyGoal: 20,
+        reminderTime: '20:00',
+        difficulty: 'medium',
+      },
+    };
+    localStorage.setItem('highlight-vocabulary-app', JSON.stringify(sampleAppState));
+  }
+};
